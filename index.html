@@ -34,8 +34,8 @@ nav a{text-decoration:none;font-weight:600;font-size:14px;padding:9px 16px;borde
 nav a:hover{background:var(--cream);color:var(--ink)}
 
 /* ───── the workday ───── */
-#day{height:560vh;position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
+#day{position:relative}
+.stage{position:relative;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
 .stage.dragging{cursor:grabbing}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .words{position:absolute;inset:0;pointer-events:none;font-family:var(--display);font-weight:900;text-align:center;line-height:.8;letter-spacing:-.035em;white-space:nowrap}
@@ -187,7 +187,7 @@ footer p{color:var(--mute)}
 </header>
 
 <main>
-<section id="day" aria-label="A 9 to 5 day. Scroll to pass the time and turn the character around.">
+<section id="day" aria-label="A 9 to 5 day. Scroll once to watch the time pass as the character turns around.">
   <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Chomeur de Luxe. Not made for a 9 to 5 job.</h1>
   <div class="stage" id="stage">
     <canvas id="sky" aria-hidden="true"></canvas>
@@ -195,7 +195,7 @@ footer p{color:var(--mute)}
     <canvas id="char" role="img" aria-label="3D character in the black Chomeur de Luxe zip hoodie and sweatpants, standing in Algiers"></canvas>
     <div class="hud" id="clock" aria-hidden="true">09<i>:</i>00</div>
     <div class="hud" id="caption"></div>
-    <div class="hud" id="hint">Scroll to pass the day. Drag to spin him.</div>
+    <div class="hud" id="hint">Scroll once. Drag to spin him.</div>
     <div class="hud" id="track"><b></b></div>
   </div>
 </section>
@@ -344,8 +344,18 @@ function scene(p,t,mx){
 /* ── scroll, drag, spin ── */
 const LINES=[[0,"Your boss is waiting. He can wait."],[.18,"Second coffee. Zero emails."],[.4,"13:00. The office only gets to see your back."],[.6,"Your meeting has been moved to never."],[.82,"17:00. Clocked out without ever clocking in."]];
 let prog=0,smooth=0,drag=0,vel=0,dragging=false,lastX=0,mx=0,tmx=0,line=-1,intro=0,t0=0,visible=true;
-const measure=()=>{const d=$('#day');prog=clamp(-d.getBoundingClientRect().top/(d.offsetHeight-H))};
-addEventListener('scroll',()=>{measure();$('header').classList.toggle('solid',$('#day').getBoundingClientRect().bottom<80)},{passive:true});
+/* one scroll gesture plays the whole day, the next one moves down the page */
+const DAY_SECONDS=5.5;
+let playing=false,played=calm,playStart=0,touchY=null;
+const atTop=()=>scrollY<10;
+function play(){if(!started||playing||played)return;playing=true;playStart=performance.now()}
+function hold(e,down){if(played||!atTop()&&!playing)return;if(!playing&&!down)return;e.preventDefault();play()}
+addEventListener('wheel',e=>{if(!e.ctrlKey)hold(e,e.deltaY>0)},{passive:false});
+addEventListener('touchstart',e=>touchY=e.touches[0].clientY,{passive:true});
+addEventListener('touchmove',e=>{if(e.touches.length===1&&touchY!==null)hold(e,touchY-e.touches[0].clientY>6)},{passive:false});
+addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key)&&!e.target.closest('input,button,a'))hold(e,true)});
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(a.hash!=='#day'){playing=false;played=true;prog=1}}));
+addEventListener('scroll',()=>{if(!playing&&scrollY>H*.5){played=true;prog=1}$('header').classList.toggle('solid',$('#day').getBoundingClientRect().bottom<80)},{passive:true});
 stage.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;vel=0;stage.classList.add('dragging');stage.setPointerCapture(e.pointerId)});
 stage.addEventListener('pointermove',e=>{tmx=calm?0:(e.clientX/W-.5)*2;if(dragging){vel=(e.clientX-lastX)*.28;drag+=vel;lastX=e.clientX}});
 ['pointerup','pointercancel'].forEach(n=>stage.addEventListener(n,()=>{dragging=false;stage.classList.remove('dragging')}));
@@ -356,7 +366,8 @@ function draw(t){
   if(!t0)t0=t;
   ticker();
   if(!visible)return;
-  smooth=calm?prog:lerp(smooth,prog,.11);mx=lerp(mx,tmx,.06);
+  if(playing){const k=clamp((t-playStart)/(DAY_SECONDS*1000));prog=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;if(k>=1){playing=false;played=true}}
+  smooth=calm?prog:lerp(smooth,prog,.18);mx=lerp(mx,tmx,.06);
   if(!dragging){drag+=vel;vel*=.93}
   intro=calm?1:clamp((t-t0-500)/1900);
   const ease=1-Math.pow(1-intro,3);
@@ -386,7 +397,7 @@ function ticker(){if(calm)return;const dy=scrollY-ly;ly=scrollY;boost=lerp(boost
   tapes.forEach(d=>{const half=d.offsetWidth/2,v=tx%half;d.style.transform=`translateX(${d.dataset.speed<0?-v:v-half}px)`})}
 
 let started=false;
-function start(){if(started)return;started=true;setTimeout(()=>$('#loader').classList.add('done'),250);measure();smooth=prog;requestAnimationFrame(draw)}
+function start(){if(started)return;started=true;setTimeout(()=>$('#loader').classList.add('done'),250);if(!atTop()){played=true;prog=smooth=1}requestAnimationFrame(draw)}
 setTimeout(start,9000);
 
 /* ── headings & signature ── */
