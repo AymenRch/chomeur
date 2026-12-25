@@ -5,7 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&display=swap">
   <title>Chomeur de Luxe — Not made for a 9 to 5 job</title>
+  <link rel="icon" type="image/png" href="logo.jpeg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
     @font-face {
       font-family: 'Bodoni Moda';
@@ -384,15 +387,15 @@
     }
 
     p a {
-  color: inherit;
-  font-size: 20px;
-  margin-right: 12px;
-  text-decoration: none;
-}
+      color: inherit;
+      font-size: 20px;
+      margin-right: 12px;
+      text-decoration: none;
+    }
 
-p a:hover {
-  opacity: 0.7;
-}
+    p a:hover {
+      opacity: 0.7;
+    }
 
     @keyframes trail {
 
@@ -1166,6 +1169,123 @@ p a:hover {
         transition: none !important
       }
     }
+
+    /* ───── language switch & Arabic (RTL) ───── */
+    #lang {
+      font: 600 14px var(--body);
+      color: inherit;
+      background: transparent;
+      padding: 9px 16px;
+      border: 1px solid var(--mint);
+      border-radius: 99px;
+      cursor: pointer
+    }
+
+    #lang:hover {
+      background: var(--mint);
+      color: var(--ink)
+    }
+
+    th,
+    td {
+      text-align: start
+    }
+
+    html[lang=ar] {
+      --display: 'Bodoni Moda', 'Cairo', serif;
+      --body: 'Archivo', 'Cairo', system-ui, sans-serif
+    }
+
+    /* Arabic letters must stay joined and upright */
+    html[lang=ar] :is(h2, h3, #caption, #lock strong, #stamp strong) {
+      letter-spacing: 0;
+      font-style: normal
+    }
+
+    html[lang=ar] h2 {
+      line-height: 1.2;
+      font-size: clamp(44px, 8vw, 110px)
+    }
+
+    html[lang=ar] .tape.b {
+      font-style: normal
+    }
+
+    html[lang=ar] #stamp strong {
+      line-height: 1.3
+    }
+
+    [dir=rtl] #clock {
+      left: auto;
+      right: clamp(16px, 4vw, 44px);
+      direction: ltr
+    }
+
+    [dir=rtl] #caption {
+      right: auto;
+      left: clamp(16px, 4vw, 44px);
+      text-align: left
+    }
+
+    [dir=rtl] #track b {
+      transform-origin: right
+    }
+
+    [dir=rtl] .card-head p {
+      text-align: left
+    }
+
+    [dir=rtl] p a {
+      margin-right: 0;
+      margin-left: 12px
+    }
+
+    [dir=rtl] :is(#phone, #phone::placeholder) {
+      text-align: right
+    }
+
+    .digits,
+    .tapes {
+      direction: ltr
+    }
+
+    @media(min-width:761px) {
+
+      [dir=rtl] :is(#swipe, #swipe.show) {
+        right: auto;
+        left: clamp(16px, 4vw, 44px)
+      }
+    }
+
+    @media(max-width:760px) {
+      nav {
+        gap: 6px
+      }
+
+      #lang {
+        padding: 7px 12px;
+        font-size: 13px
+      }
+
+      [dir=rtl] #clock {
+        right: 16px
+      }
+
+      [dir=rtl] #caption {
+        left: 16px;
+        right: 16px;
+        text-align: center
+      }
+
+      [dir=rtl] #hint {
+        right: auto;
+        left: 10px
+      }
+
+      [dir=rtl] .card-head p {
+        text-align: right
+      }
+    }
   </style>
 </head>
 
@@ -1178,7 +1298,7 @@ p a:hover {
 
   <header>
     <a href="#day" aria-label="Back to top"><img data-logo alt="Chomeur de Luxe"></a>
-    <nav><a href="#product">The set</a><a href="#preorder">order</a></nav>
+    <nav><a href="#product">The set</a><a href="#preorder">order</a><button type="button" id="lang" lang="ar">العربية</button></nav>
   </header>
 
   <main>
@@ -1187,7 +1307,7 @@ p a:hover {
         for a 9 to 5 job.</h1>
       <div class="stage" id="stage">
         <canvas id="sky" aria-hidden="true"></canvas>
-        <div class="words" aria-hidden="true"><span id="w1">CHOMEUR</span><span id="w2"><b>de</b><b>Luxe</b></span>
+        <div class="words" dir="ltr" aria-hidden="true"><span id="w1">CHOMEUR</span><span id="w2"><b>de</b><b>Luxe</b></span>
         </div>
         <canvas id="char" role="img"
           aria-label="3D character in the black Chomeur de Luxe zip hoodie and sweatpants, standing in Algiers"></canvas>
@@ -1292,7 +1412,7 @@ p a:hover {
             <div><label for="name">Full name</label><input id="name" type="text" autocomplete="name"
                 placeholder="Amine Benali" disabled><small class="err" id="e-name" role="alert" hidden>Please enter your
                 full name.</small></div>
-            <div><label for="phone">Phone</label><input id="phone" type="tel" inputmode="numeric" maxlength="10"
+            <div><label for="phone">Phone</label><input id="phone" type="tel" dir="ltr" inputmode="numeric" maxlength="10"
                 autocomplete="tel" placeholder="0550123456" disabled><small>10 digits, starting with 05, 06 or
                 07</small><small class="err" id="e-phone" role="alert" hidden>Enter a valid 10-digit number starting
                 with 05, 06 or 07.</small></div>
@@ -1329,14 +1449,14 @@ p a:hover {
     <img id="sign" data-logo alt="Chomeur de Luxe monogram">
     <p>Not made for a 9 to 5 job.</p>
     <p style="margin-top:20px">
-  <a href="[INSTAGRAM_URL]" target="_blank" aria-label="Instagram">
-    <i class="fa-brands fa-instagram"></i>
-  </a>
-  <a href="[TIKTOK_URL]" target="_blank" aria-label="TikTok">
-    <i class="fa-brands fa-tiktok"></i>
-  </a>
-  · 05 57740437
-</p>
+      <a href="https://www.instagram.com/chomeuredeluxe/" target="_blank" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://www.tiktok.com/@chmeure.de.luxe" target="_blank" aria-label="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+      </a>
+      · <bdi dir="ltr">05 57740437</bdi>
+    </p>
   </footer>
 
   <script>
@@ -1422,8 +1542,33 @@ p a:hover {
         s.globalAlpha = 1;
       }
 
+      /* ── text generated by the script ── */
+      let lang = 'en', order = null;
+      const T = {
+        en: {
+          units: ['Days', 'Hours', 'Minutes', 'Seconds'],
+          tapes: ['Not made for a 9 to 5 job', 'Chomeur de Luxe &nbsp;✦&nbsp; Drop 1.0'],
+          live: 'The drop is live.', none: 'No matching wilaya',
+          when: (d, h) => `Pre-orders open ${d} at ${h}, Algiers time.`, locale: 'en-GB',
+          fail: 'Your order was not saved. Your details are still here, so please try again.',
+          ok: o => `Thank you, ${o.name}. Your set in size ${o.size} for ${wname(o.wilaya)} is recorded. You pay on delivery.`
+        },
+        ar: {
+          units: ['يوم', 'ساعة', 'دقيقة', 'ثانية'],
+          tapes: ['لم يُخلق لدوام من 9 إلى 5', 'Chomeur de Luxe &nbsp;✦&nbsp; الإصدار 1.0'],
+          live: 'الطلبات مفتوحة الآن.', none: 'لا توجد ولاية مطابقة',
+          when: (d, h) => `تُفتح الطلبات المسبقة يوم ${d} على الساعة ${h} بتوقيت الجزائر.`, locale: 'ar-DZ-u-nu-latn',
+          fail: 'لم يُحفظ طلبك. معلوماتك ما زالت هنا، الرجاء المحاولة مجددًا.',
+          ok: o => `شكرًا ${o.name}. سُجّل طلبك: طقم مقاس \u2068${o.size}\u2069 إلى ولاية ${wname(o.wilaya).replace(/^\d+ - /, '')}. الدفع عند الاستلام.`
+        }
+      };
+      const WILAYAS_AR = 'أدرار,الشلف,الأغواط,أم البواقي,باتنة,بجاية,بسكرة,بشار,البليدة,البويرة,تمنراست,تبسة,تلمسان,تيارت,تيزي وزو,الجزائر,الجلفة,جيجل,سطيف,سعيدة,سكيكدة,سيدي بلعباس,عنابة,قالمة,قسنطينة,المدية,مستغانم,المسيلة,معسكر,ورقلة,وهران,البيض,إليزي,برج بوعريريج,بومرداس,الطارف,تندوف,تيسمسيلت,الوادي,خنشلة,سوق أهراس,تيبازة,ميلة,عين الدفلى,النعامة,عين تموشنت,غرداية,غليزان,تيميمون,برج باجي مختار,أولاد جلال,بني عباس,عين صالح,عين قزام,تقرت,جانت,المغير,المنيعة,أفلو,بريكة,القنطرة,بئر العاتر,العريشة,قصر الشلالة,عين وسارة,مسعد,قصر البخاري,بوسعادة,الأبيض سيدي الشيخ'.split(',');
+      /* the French name stays the stored value; only the label is translated */
+      const wname = w => lang === 'ar' ? `${w.slice(0, 2)} - ${WILAYAS_AR[WILAYAS.indexOf(w)]}` : w;
+
       /* ── scroll, drag, spin ── */
       const LINES = [[0, "Your boss is waiting. He can wait."], [.18, "Second coffee. Zero emails."], [.4, "13:00. The office only gets to see your back."], [.6, "Your meeting has been moved to never."], [.82, "17:00. Clocked out without ever clocking in."]];
+      const LINES_AR = ["مديرك ينتظر. فلينتظر.", "القهوة الثانية. صفر رسائل.", "13:00. المكتب لا يرى منك إلا ظهرك.", "تم تأجيل اجتماعك إلى الأبد.", "17:00. غادرتَ دون أن تسجّل حضورك أصلًا."];
       let prog = 0, smooth = 0, drag = 0, vel = 0, dragging = false, lastX = 0, mx = 0, tmx = 0, line = -1, intro = 0, t0 = 0, visible = true;
       /* one scroll gesture plays the whole day, the next one moves down the page */
       const DAY_SECONDS = 5.5;
@@ -1472,12 +1617,13 @@ p a:hover {
         $('#hint').style.opacity = smooth > .03 ? 0 : 1;
         const over = played && smooth > .985 && atTop(); $('#swipe').classList.toggle('show', over); stage.classList.toggle('over', over);
         let l = 0; LINES.forEach((q, i) => { if (smooth >= q[0]) l = i });
-        if (l !== line) { line = l; const el = $('#caption'); el.classList.remove('in'); el.innerHTML = LINES[l][1].split(' ').map((w, i) => `<span style="transition-delay:${i * 45}ms">${w}</span>`).join(' '); void el.offsetWidth; el.classList.add('in') }
+        if (l !== line) { line = l; const el = $('#caption'); el.classList.remove('in'); el.innerHTML = (lang === 'ar' ? LINES_AR[l] : LINES[l][1]).split(' ').map((w, i) => `<span style="transition-delay:${i * 45}ms">${w}</span>`).join(' '); void el.offsetWidth; el.classList.add('in') }
       }
 
       /* ── tapes react to scroll speed ── */
       const tapes = $$('.tape div');
-      tapes.forEach(d => d.innerHTML = (d.dataset.speed < 0 ? 'Not made for a 9 to 5 job &nbsp;✦&nbsp; ' : 'Chomeur de Luxe &nbsp;✦&nbsp; Drop 1.0 &nbsp;✦&nbsp; ').repeat(10));
+      const fillTapes = () => tapes.forEach(d => d.innerHTML = `<bdi>${T[lang].tapes[d.dataset.speed < 0 ? 0 : 1]}</bdi> &nbsp;✦&nbsp; `.repeat(10));
+      fillTapes();
       let tx = 0, ly = scrollY, boost = 0;
       function ticker() {
         if (calm) return; const dy = scrollY - ly; ly = scrollY; boost = lerp(boost, Math.abs(dy), .08); tx += .7 + boost * .35;
@@ -1489,7 +1635,12 @@ p a:hover {
       setTimeout(start, 9000);
 
       /* ── headings & signature ── */
-      $$('[data-split]').forEach(h => { let i = 0; const text = h.textContent; h.setAttribute('aria-label', text); h.innerHTML = text.split(' ').map(w => `<span class="wd" aria-hidden="true">${[...w].map(ch => `<span class="ch" style="--i:${i++}">${ch}</span>`).join('')}</span>`).join(' ') });
+      function split(h, text) {
+        let i = 0; const ch = c => `<span class="ch" style="--i:${i++}">${c}</span>`;
+        h.setAttribute('aria-label', text);
+        h.innerHTML = text.split(' ').map(w => `<span class="wd" aria-hidden="true">${lang === 'ar' ? ch(w) : [...w].map(ch).join('')}</span>`).join(' ')
+      }
+      $$('[data-split]').forEach(h => split(h, h.textContent));
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .3 });
       $$('[data-split]').forEach(e => io.observe(e));
       new IntersectionObserver(e => { if (e[0].isIntersecting) $('#sign').classList.add('in') }, { threshold: .4 }).observe($('footer'));
@@ -1508,27 +1659,33 @@ p a:hover {
 
       const SIZES = ['S', 'M', 'L', 'XL'];
 
-const SIZE_MEASUREMENTS = {
-  S: ['92–96', '66–68', '72–76', '98–100'],
-  M: ['96–100', '68–70', '76–80', '100–102'],
-  L: ['100–104', '70–72', '80–84', '102–104'],
-  XL: ['104–108', '72–74', '84–88', '104–106']
-};
+      const SIZE_MEASUREMENTS = {
+        S: ['92–96', '66–68', '72–76', '98–100'],
+        M: ['96–100', '68–70', '76–80', '100–102'],
+        L: ['100–104', '70–72', '80–84', '102–104'],
+        XL: ['104–108', '72–74', '84–88', '104–106']
+      };
 
-$('#guide').innerHTML = SIZES.map(z => `
+      $('#guide').innerHTML = SIZES.map(z => `
   <tr data-s="${z}">
     <td><b>${z}</b></td>
     ${SIZE_MEASUREMENTS[z].map(value => `<td>${value} cm</td>`).join('')}
   </tr>
 `).join('');
 
-$('.sizes').innerHTML = SIZES.map(z =>
-  `<button type="button" aria-pressed="false" disabled>${z}</button>`
-).join('');
+      $('.sizes').innerHTML = SIZES.map(z =>
+        `<button type="button" aria-pressed="false" disabled>${z}</button>`
+      ).join('');
 
       /* ── flip countdown ── */
       const target = new Date(DROP_TARGET_ISO).getTime();
-      $('#when').textContent = 'Pre-orders open ' + new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Algiers' }).format(target) + ' at ' + new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Algiers' }).format(target) + ', Algiers time.';
+      let unlocked = false;
+      function showWhen() {
+        const t = T[lang], f = o => new Intl.DateTimeFormat(t.locale, { ...o, timeZone: 'Africa/Algiers' }).format(target);
+        $('#when').textContent = unlocked ? t.live : t.when(f({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), f({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }));
+        $('#sr').textContent = $('#when').textContent
+      }
+      showWhen();
       const UNITS = ['Days', 'Hours', 'Minutes', 'Seconds'];
       $('#flips').innerHTML = UNITS.map(u => `<div class="unit"><div class="digits"></div>${u}</div>`).join('');
       function setDigit(el, v) {
@@ -1542,20 +1699,96 @@ $('.sizes').innerHTML = SIZES.map(z =>
         $$('.digits').forEach((box, i) => { while (box.children.length < vals[i].length) box.insertAdjacentHTML('beforeend', '<div class="d"><i class="t"></i><i class="b"></i><i class="ft"></i><i class="fb"></i></div>');[...box.children].forEach((el, j) => setDigit(el, vals[i][j])) });
         if (d <= 0 && !unlocked) unlock();
       }
-      let unlocked = false;
-      function unlock() { unlocked = true; $('#lock').classList.add('up'); $$('#form input,#form button').forEach(e => e.disabled = false); $('#when').textContent = 'The drop is live.' }
+      function unlock() { unlocked = true; $('#lock').classList.add('up'); $$('#form input,#form button').forEach(e => e.disabled = false); showWhen() }
       tick(); setInterval(tick, 1000);
-      $('#sr').textContent = $('#when').textContent;
+
+      /* ── languages ── */
+      // [selector, Arabic, attribute]. English is read from the page itself.
+      const AR = [
+        ['title', 'Chomeur de Luxe — لم يُخلق لدوام من 9 إلى 5'],
+        ['#loader p', 'لن نسجّل الحضور… <bdi><span id="pct">100</span>%</bdi>'],
+        ['header a', 'العودة إلى الأعلى', 'aria-label'],
+        ['nav a[href="#product"]', 'الطقم'],
+        ['nav a[href="#preorder"]', 'اطلب'],
+        ['#day', 'يوم عمل من 9 إلى 5. مرّر مرة واحدة لترى الوقت يمضي والشخصية تدور.', 'aria-label'],
+        ['#day h1', 'Chomeur de Luxe. لم يُخلق لدوام من 9 إلى 5.'],
+        ['#char', 'شخصية ثلاثية الأبعاد ترتدي هودي Chomeur de Luxe الأسود بسحّاب وسروال رياضي، واقفة في الجزائر العاصمة', 'aria-label'],
+        ['#hint', 'مرّر مرة واحدة. واسحب لتديره.'],
+        ['#swipe .m-only', 'اسحب للأعلى لترى الطقم'],
+        ['#swipe .d-only', 'مرّر لترى الطقم'],
+        ['#flat', 'صورة للهودي الأسود بسحّاب والسروال الرياضي المستقيم برباط، مع مونوغرام أبيض', 'alt'],
+        ['.pin:nth-of-type(1)', 'عن السحّاب', 'aria-label'],
+        ['.pin:nth-of-type(1)', 'سحّاب كامل من الأمام، لترتدي الهودي دون أن تفسد تسريحتك.', 'data-t'],
+        ['.pin:nth-of-type(2)', 'عن الجيب', 'aria-label'],
+        ['.pin:nth-of-type(2)', 'جيب أمامي. يحمل هاتفك بينما تتجاهله.', 'data-t'],
+        ['.pin:nth-of-type(3)', 'عن الرباط', 'aria-label'],
+        ['.pin:nth-of-type(3)', 'خصر برباط. لا حزام ولا قواعد لباس.', 'data-t'],
+        ['.pin:nth-of-type(4)', 'عن المونوغرام', 'aria-label'],
+        ['.pin:nth-of-type(4)', 'مونوغرام بخط اليد على الهودي والسروال.', 'data-t'],
+        ['#pininfo', 'مرّر فوق الصورة للتكبير، أو اضغط على علامة +.'],
+        ['.title-row h3', 'طقم Chomeur de Luxe'],
+        ['.price', '[PRICE] دج'],
+        ['.title-row + p', 'هودي بسحّاب وجيب أمامي وسروال رياضي مستقيم برباط، مع مونوغرام على القطعتين.'],
+        ['dl div:nth-child(1) dt', 'القماش'],
+        ['dl div:nth-child(1) dd', 'مولتون'],
+        ['dl div:nth-child(2) dt', 'الدفع'],
+        ['dl div:nth-child(2) dd', 'الدفع عند الاستلام'],
+        ['#product h4', 'دليل المقاسات (سم)'],
+        ['th:nth-child(1)', 'المقاس'],
+        ['th:nth-child(2)', 'الصدر'],
+        ['th:nth-child(3)', 'الطول'],
+        ['th:nth-child(4)', 'الخصر'],
+        ['th:nth-child(5)', 'طول الساق'],
+        ['.card-head h3', 'بطاقة دوامك'],
+        ['.card-head p', 'كل الخانات مطلوبة. الدفع عند الاستلام في 69 ولاية.'],
+        ['label[for=name]', 'الاسم الكامل'],
+        ['#name', 'أمين بن علي', 'placeholder'],
+        ['#e-name', 'الرجاء إدخال اسمك الكامل.'],
+        ['label[for=phone]', 'رقم الهاتف'],
+        ['#phone + small', '10 أرقام تبدأ بـ 05 أو 06 أو 07'],
+        ['#e-phone', 'أدخل رقمًا صحيحًا من 10 أرقام يبدأ بـ 05 أو 06 أو 07.'],
+        ['label[for=wilaya]', 'الولاية'],
+        ['#wilaya', 'ابحث من 01 إلى 69', 'placeholder'],
+        ['#e-wilaya', 'الرجاء اختيار إحدى الولايات الـ69.'],
+        ['label[for=address]', 'العنوان'],
+        ['#address', 'البلدية، الشارع، العمارة', 'placeholder'],
+        ['#e-address', 'الرجاء إدخال عنوان التوصيل.'],
+        ['#szl', 'المقاس'],
+        ['#e-size', 'الرجاء اختيار المقاس.'],
+        ['#send', 'اطلب الآن'],
+        ['#lock strong', 'المكتب مغلق.'],
+        ['#lock p', 'تُفتح الطلبات المسبقة تلقائيًا عندما يصل العدّ التنازلي إلى الصفر.'],
+        ['#stamp strong', 'لن تسجّل<br>الحضور أبدًا'],
+        ['#sign', 'مونوغرام Chomeur de Luxe', 'alt'],
+        ['footer p', 'لم يُخلق لدوام من 9 إلى 5.']
+      ];
+      const items = AR.map(([sel, ar, attr]) => { const el = $(sel); return { el, attr, ar, en: attr ? el.getAttribute(attr) : el.innerHTML } });
+      const heads = $$('[data-split]'), headText = { en: heads.map(h => h.getAttribute('aria-label')), ar: ['خارج الدوام، إلى الأبد.', 'الموعد الوحيد.'] };
+      function setLang(l) {
+        lang = l; const ar = l === 'ar', t = T[l];
+        document.documentElement.lang = l; document.documentElement.dir = ar ? 'rtl' : 'ltr';
+        items.forEach(o => { const v = ar ? o.ar : o.en; if (o.attr) o.el.setAttribute(o.attr, v); else o.el.innerHTML = v });
+        heads.forEach((h, i) => split(h, headText[l][i]));
+        $$('#guide td:not(:first-child)').forEach(td => td.innerHTML = `<bdi dir="ltr">${td.textContent.replace(/[^\d–]/g, '')}</bdi> ${ar ? 'سم' : 'cm'}`);
+        const pin = $('.pin[aria-pressed=true]'); if (pin) $('#pininfo').textContent = pin.dataset.t;
+        $$('.unit').forEach((u, i) => u.lastChild.textContent = t.units[i]);
+        fillTapes(); showWhen(); line = -1;
+        if (value) wi.value = wname(value); else wi.value = '';
+        close(); $('#fb').hidden = true;
+        if (order) $('#okmsg').textContent = t.ok(order);
+        const b = $('#lang'); b.textContent = ar ? 'English' : 'العربية'; b.lang = ar ? 'en' : 'ar';
+        try { localStorage.setItem('lang', l) } catch (e) { }
+      }
 
       /* ── form ── */
       const wi = $('#wilaya'), wl = $('#wl'); let value = '', chosen = '', act = -1;
-      const norm = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const norm = x => x.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0640]/g, '').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
       const close = () => { wl.hidden = true; wi.setAttribute('aria-expanded', 'false'); act = -1 };
-      const pick = w => { wi.value = value = w; close(); $('#e-wilaya').hidden = true };
+      const pick = w => { value = w; wi.value = wname(w); close(); $('#e-wilaya').hidden = true };
       function open() {
-        const m = WILAYAS.filter(w => norm(w).includes(norm(wi.value.trim()))); wl.innerHTML = ''; act = -1;
-        if (!m.length) wl.innerHTML = '<li>No matching wilaya</li>';
-        m.forEach(w => { const li = document.createElement('li'); li.role = 'option'; li.textContent = w; li.addEventListener('pointerdown', e => e.preventDefault()); li.addEventListener('click', () => pick(w)); wl.appendChild(li) });
+        const m = WILAYAS.filter((w, i) => [w, `${w.slice(0, 2)} - ${WILAYAS_AR[i]}`].some(n => norm(n).includes(norm(wi.value.trim())))); wl.innerHTML = ''; act = -1;
+        if (!m.length) wl.innerHTML = `<li>${T[lang].none}</li>`;
+        m.forEach(w => { const li = document.createElement('li'); li.role = 'option'; li.textContent = wname(w); li.dataset.v = w; li.addEventListener('pointerdown', e => e.preventDefault()); li.addEventListener('click', () => pick(w)); wl.appendChild(li) });
         wl.hidden = false; wi.setAttribute('aria-expanded', 'true')
       }
       wi.addEventListener('focus', open); wi.addEventListener('input', () => { value = ''; open() }); wi.addEventListener('blur', close);
@@ -1563,12 +1796,12 @@ $('.sizes').innerHTML = SIZES.map(z =>
         const items = [...wl.querySelectorAll('[role=option]')];
         if (e.key === 'Escape') close();
         if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && items.length) { e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items.forEach((l, i) => l.classList.toggle('act', i === act)); items[act].scrollIntoView({ block: 'nearest' }) }
-        if (e.key === 'Enter' && !wl.hidden && items.length) { e.preventDefault(); pick(items[Math.max(act, 0)].textContent) }
+        if (e.key === 'Enter' && !wl.hidden && items.length) { e.preventDefault(); pick(items[Math.max(act, 0)].dataset.v) }
       });
       $$('.sizes button').forEach(b => b.addEventListener('click', () => { chosen = b.textContent; $$('.sizes button').forEach(o => o.setAttribute('aria-pressed', o === b)); $$('#guide tr').forEach(r => r.classList.toggle('sel', r.dataset.s === chosen)); $('#e-size').hidden = true }));
       $('#form').addEventListener('submit', async e => {
         e.preventDefault(); if (!unlocked) return;
-        const name = $('#name').value.trim(), phone = $('#phone').value.replace(/\s+/g, ''), address = $('#address').value.trim();
+        const name = $('#name').value.trim(), phone = $('#phone').value.replace(/\s+/g, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), address = $('#address').value.trim();
         const checks = { name: !!name, phone: /^0[567]\d{8}$/.test(phone), wilaya: WILAYAS.includes(value), address: !!address, size: !!chosen };
         Object.entries(checks).forEach(([k, ok]) => $('#e-' + k).hidden = ok);
         if (Object.values(checks).includes(false)) return;
@@ -1577,10 +1810,15 @@ $('.sizes').innerHTML = SIZES.map(z =>
           if (!ORDER_ENDPOINT) throw new Error('Order endpoint is not configured.');
           const r = await fetch(ORDER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fullName: name, phone, wilaya: value, address, size: chosen, product: 'Chomeur de Luxe Set', submittedAt: new Date().toISOString() }) });
           if (!r.ok) throw new Error(r.status);
-          $('#okmsg').textContent = `Thank you, ${name}. Your set in size ${chosen} for ${value} is recorded. You pay on delivery.`; $('#stamp').hidden = false;
-        } catch (err) { $('#fb').textContent = 'Your order was not saved. Your details are still here, so please try again.'; $('#fb').hidden = false }
+          order = { name, size: chosen, wilaya: value }; $('#okmsg').textContent = T[lang].ok(order); $('#stamp').hidden = false;
+        } catch (err) { $('#fb').textContent = T[lang].fail; $('#fb').hidden = false }
         finally { $('#send').disabled = false }
       });
+
+      $('#lang').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
+      let saved = new URLSearchParams(location.search).get('lang');
+      try { saved = saved || localStorage.getItem('lang') } catch (e) { }
+      if (saved === 'ar') setLang('ar');
     })();
   </script>
 </body>
